@@ -1,0 +1,13 @@
+{
+  "name": "game-hub-telegram-widget",
+  "version": "1.0.0",
+  "private": true,
+  "description": "GAME HUB Telegram HTML Widget bot",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
