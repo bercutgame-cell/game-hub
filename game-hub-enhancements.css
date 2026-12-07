@@ -115,3 +115,24 @@
 .hero{background-image:url("/assets/hero-banner.webp")!important;background-repeat:no-repeat!important;background-position:center!important;background-size:100% 100%!important;cursor:pointer}
 .hero .hero-dots{display:none!important}
 .sports-banner-image{width:100%;height:auto;aspect-ratio:2/1;object-fit:cover;display:block}
+
+
+/* Premium crossfade between both preloaded hero slides */
+.hero{position:relative;isolation:isolate;overflow:hidden}
+.hero-slide-layer{
+  position:absolute;
+  inset:0;
+  z-index:0;
+  background-repeat:no-repeat;
+  background-position:center;
+  background-size:100% 100%;
+  opacity:0;
+  transition:opacity .72s cubic-bezier(.22,.61,.36,1);
+  will-change:opacity;
+  pointer-events:none;
+}
+.hero-slide-layer.is-active{opacity:1}
+.hero .hero-play{z-index:6}
+@media(prefers-reduced-motion:reduce){
+  .hero-slide-layer{transition:none}
+}
