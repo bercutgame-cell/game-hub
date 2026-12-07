@@ -47,6 +47,19 @@ const server=http.createServer(async(req,res)=>{
    return res.end('Game sprite not found');
   }
  }
+ if(req.method==='GET'&&url.pathname==='/subway-surfers.webp'){
+  try{
+   const response=await fetch('https://raw.githubusercontent.com/bercutgame-cell/game-hub-content/main/uploads/1796671702924-6d2437df.webp',{cache:'no-store'});
+   if(!response.ok)throw new Error('Image source returned HTTP '+response.status);
+   const image=Buffer.from(await response.arrayBuffer());
+   res.writeHead(200,{'content-type':'image/webp','content-length':image.length,'cache-control':'no-store, max-age=0'});
+   return res.end(image);
+  }catch(e){
+   console.error('Subway image proxy error:',e.message);
+   res.writeHead(502,{'content-type':'text/plain','cache-control':'no-store'});
+   return res.end('Subway image unavailable');
+  }
+ }
  const publicFiles=new Map([
   ['/assets/hero-banner.webp',{file:'dist/assets/hero-banner.webp',type:'image/webp',cache:'public, max-age=31536000, immutable'}],
   ['/assets/hero-previous.webp',{file:'dist/assets/hero-previous.webp',type:'image/webp',cache:'public, max-age=31536000, immutable'}],
