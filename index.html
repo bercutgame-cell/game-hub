@@ -75,6 +75,18 @@
  .play-card{font-size:10px;padding:8px 5px;border-radius:18px}
 }
 
+
+/* Final override: keep the approved 3D sprite visible above card theme backgrounds */
+.game-card .game-art{
+  background-image:url('/game-hub-approved-3d.webp') !important;
+  background-size:200% 200% !important;
+  background-repeat:no-repeat !important;
+  background-color:#09152e !important;
+}
+.game-card .game-art.art-aviator{background-position:0 0 !important}
+.game-card .game-art.art-pickaxe{background-position:100% 0 !important}
+.game-card .game-art.art-tower{background-position:0 100% !important}
+.game-card .game-art.art-avia{background-position:100% 100% !important}
 </style></head><body><main class="wrap"><header class="top"><div class="logo">GAME <em>HUB</em></div><nav class="nav"><button class="active">🎮 Игры</button><button onclick="document.getElementById('sports').scrollIntoView({behavior:'smooth'})">🏆 Спорт</button><button onclick="document.getElementById('profile').scrollIntoView({behavior:'smooth'})">👤 Профиль</button></nav><div class="langs"><button class="active" data-lang="ru">RU</button><button data-lang="en">EN</button><button data-lang="pl">PL</button></div><button class="mobile-menu" id="menuToggle" aria-label="Меню" aria-expanded="false">☰</button><div class="mobile-pop" id="mobilePop"><button data-scroll="games">🎮 Игры</button><button data-scroll="sports">🏆 Спорт</button><button data-scroll="profile">👤 Профиль</button></div></header>
 <section class="hero"><h1>GAME <span>HUB</span></h1><p id="heroText">Игры и спортивные события<br>в одном месте</p><button class="hero-play" onclick="document.getElementById('games').scrollIntoView({behavior:'smooth'})">▶ PLAY NOW</button></section>
 <div class="section-title" id="games">🎮 Популярные игры <small>Смотреть все →</small></div><section class="games"><article class="game-card pink"><div class="game-art art-aviator"></div><div class="game-caption"><h3>AVIATOR</h3><p>Играй и следи за полётом</p><button class="play-card" data-open="aviator"><span>▶</span> Играть</button></div></article><article class="game-card blue"><div class="game-art art-pickaxe"></div><div class="game-caption"><h3>FALLING PICKAXE</h3><p>Добывай кристаллы и изучай механику</p><button class="play-card" data-open="falling"><span>▶</span> Играть</button></div></article><article class="game-card gold"><div class="game-art art-tower"></div><div class="game-caption"><h3>TOWER RUSH</h3><p>Покоряй уровни и башни</p><button class="play-card" data-open="tower"><span>▶</span> Играть</button></div></article><article class="game-card cyan"><div class="game-art art-avia"></div><div class="game-caption"><h3>AVIA MASTERS 2</h3><p>Авиационные игровые события</p><button class="play-card" data-open="avia"><span>▶</span> Играть</button></div></article></section>
