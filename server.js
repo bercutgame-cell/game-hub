@@ -24,9 +24,9 @@ const server=http.createServer(async(req,res)=>{
    return res.end('Game artwork not found');
   }
  }
- if(req.method==='GET'&&url.pathname==='/game-hub-approved-3d.webp'){
+ if(req.method==='GET'&&url.pathname==='/game-hub-3d-sprite.webp'){
   try{
-   const image=fs.readFileSync(path.join(ROOT,'game-hub-approved-3d.webp'));
+   const image=fs.readFileSync(path.join(ROOT,'game-hub-3d-sprite.webp'));
    res.writeHead(200,{'content-type':'image/webp','content-length':image.length,'cache-control':'public, max-age=31536000, immutable'});
    return res.end(image);
   }catch(e){
