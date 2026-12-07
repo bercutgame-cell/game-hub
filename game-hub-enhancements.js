@@ -14,9 +14,27 @@
     avia: "https://r1wqqtz.com/v3/5651/landing-aviamasters-demo?p=lmrj"
   };
   let trackingToken = null;
-  const tg = window.Telegram && window.Telegram.WebApp;
-  if (tg) { tg.ready(); fetch("/api/track/open",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({initData:tg.initData})}).then(r=>r.ok?r.json():null).then(d=>{if(d&&d.ok){trackingToken=d.token;const banner=document.querySelector(".sports-banner-link");if(banner)banner.href=trackedUrl("sports")}}).catch(()=>{}); }
+  const tgApp = () => window.Telegram && window.Telegram.WebApp;
   const trackedUrl = key => "/go/" + key + (trackingToken ? "?t=" + encodeURIComponent(trackingToken) : "");
+  const sendOpenEvent = async () => {
+    const app = tgApp();
+    if (!app || !app.initData) { console.warn("[GAME HUB analytics] Telegram initData is not available"); return; }
+    app.ready();
+    try {
+      const response = await fetch("/api/track/open", {method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({initData:app.initData}),cache:"no-store"});
+      const result = await response.json().catch(()=>({}));
+      if (response.ok && result.ok) {
+        trackingToken = result.token;
+        const banner = document.querySelector(".sports-banner-link");
+        if (banner) banner.href = trackedUrl("sports");
+        console.info("[GAME HUB analytics] app open recorded");
+      } else {
+        console.error("[GAME HUB analytics] open event rejected", response.status, result.error || "unknown");
+      }
+    } catch (error) { console.error("[GAME HUB analytics] request failed", error); }
+  };
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", sendOpenEvent, {once:true});
+  else sendOpenEvent();
   const backdrop = document.createElement("div");
   backdrop.className = "game-modal-backdrop";
   backdrop.id = "gameModalBackdrop";
