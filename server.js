@@ -11,7 +11,7 @@ const server=http.createServer(async(req,res)=>{
   return res.end();
  }
  if(req.method==='GET'&&(url.pathname==='/'||url.pathname==='/index.html')){res.writeHead(200,{'content-type':'text/html; charset=utf-8','cache-control':'no-cache'});return res.end(fs.readFileSync(path.join(ROOT,'index.html')))}
- if(req.method==='GET'&&url.pathname==='/welcome.png'){try{const png=fs.readFileSync(path.join(ROOT,'4824A807-D8A7-419C-8207-7BA6E9D230F5.png'));res.writeHead(200,{'content-type':'image/png','content-length':png.length,'cache-control':'no-store, max-age=0'});return res.end(png)}catch(e){console.error('Welcome image error:',e.message);res.writeHead(500);return res.end('Image unavailable')}}
+ if(req.method==='GET'&&url.pathname==='/welcome.png'){try{const png=fs.readFileSync(path.join(ROOT,'welcome-game-hub.png'));res.writeHead(200,{'content-type':'image/png','content-length':png.length,'cache-control':'no-store, max-age=0'});return res.end(png)}catch(e){console.error('Welcome image error:',e.message);res.writeHead(500);return res.end('Image unavailable')}}
  const gameArtFiles=new Set([
   '/4050E577-1462-49C1-AE1B-7F39E2A042AF.png',
   '/7DC1EFC9-273A-4CBB-B5F5-6EA64064C98D.png',
