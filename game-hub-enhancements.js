@@ -7,7 +7,12 @@
     avia: { title: "AVIA MASTERS 2", lead: "В этом окне будут опубликованы проверенные сведения об игре и переходе на площадку.", steps: ["Перейдите на страницу партнёра по официальной ссылке.", "Ознакомьтесь с условиями регистрации и правилами.", "Убедитесь, что сервис доступен в вашей стране."] }
   };
   // Registration URLs will be supplied later. Keep null until verified.
-  const registrationUrls = { aviator: null, falling: null, tower: null, avia: null };
+  const registrationUrls = {
+    aviator: "https://r1wqqtz.com/v3/aviator-fire?p=r0cm",
+    falling: "https://r1wqqtz.com/v3/landing-page/casino?p=evxw",
+    tower: "https://r1wqqtz.com/v3/5768/tower-rush?p=jl1a",
+    avia: "https://r1wqqtz.com/v3/5651/landing-aviamasters-demo?p=lmrj"
+  };
   const backdrop = document.createElement("div");
   backdrop.className = "game-modal-backdrop";
   backdrop.id = "gameModalBackdrop";
@@ -29,7 +34,11 @@
     const url = registrationUrls[key];
     cta.disabled = !url;
     cta.textContent = url ? "Перейти к регистрации" : "Ссылка появится позже";
-    cta.onclick = url ? () => window.open(url, "_blank", "noopener,noreferrer") : null;
+    cta.onclick = url ? () => {
+      const webApp = window.Telegram && window.Telegram.WebApp;
+      if (webApp && typeof webApp.openLink === "function") webApp.openLink(url);
+      else window.open(url, "_blank", "noopener,noreferrer");
+    } : null;
     backdrop.classList.add("open");
     document.body.style.overflow = "hidden";
     closeBtn.focus();
