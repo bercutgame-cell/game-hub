@@ -69,6 +69,7 @@ const server=http.createServer(async(req,res)=>{
   ['/assets/game-tower-rush.jpg',{file:'dist/assets/game-tower-rush.jpg',type:'image/jpeg',cache:'public, max-age=31536000, immutable'}],
   ['/assets/game-avia-masters-2.jpg',{file:'dist/assets/game-avia-masters-2.jpg',type:'image/jpeg',cache:'public, max-age=31536000, immutable'}],
   ['/assets/game-subway-surfers.jpg',{file:'dist/assets/game-subway-surfers.jpg',type:'image/jpeg',cache:'public, max-age=31536000, immutable'}],
+  ['/assets/subway-upload.webp',{file:'dist/assets/subway-upload.webp',type:'image/webp',cache:'public, max-age=31536000, immutable'}],
   ['/assets/IMG_0966.webp',{file:'dist/assets/IMG_0966.webp',type:'image/webp',cache:'public, max-age=31536000, immutable'}],
   ['/subway-surfers.webp',{file:'assets/IMG_0966.webp',type:'image/webp',cache:'no-cache'}],
   ['/game-hub-enhancements.css',{file:'game-hub-enhancements.css',type:'text/css; charset=utf-8',cache:'no-cache'}],
