@@ -5,6 +5,11 @@ const api=async(method,body)=>{const r=await fetch('https://api.telegram.org/bot
 const sendWelcome=async(chatId)=>{const keyboard={inline_keyboard:[[{text:'Открыть Game Hub',web_app:{url:APP_URL+'/'}}]]};return api('sendPhoto',{chat_id:chatId,photo:APP_URL+'/welcome.png?v=4',caption:'<b>Добро пожаловать в GAME HUB</b>\n\nТвой игровой центр в Telegram. Нажми кнопку ниже, чтобы открыть каталог.',parse_mode:'HTML',reply_markup:keyboard});return api('sendMessage',{chat_id:chatId,text:'<b>GAME HUB</b>\nТвой игровой центр в Telegram. Нажми кнопку ниже, чтобы открыть каталог.',parse_mode:'HTML',reply_markup:keyboard})};
 const server=http.createServer(async(req,res)=>{
  const url=new URL(req.url,'http://localhost');
+ if(req.method==='GET'&&url.pathname!=='/health'){
+  const target=new URL(url.pathname+url.search,APP_URL.endsWith('/')?APP_URL:APP_URL+'/');
+  res.writeHead(302,{'location':target.toString(),'cache-control':'no-store'});
+  return res.end();
+ }
  if(req.method==='GET'&&(url.pathname==='/'||url.pathname==='/index.html')){res.writeHead(200,{'content-type':'text/html; charset=utf-8','cache-control':'no-cache'});return res.end(fs.readFileSync(path.join(ROOT,'index.html')))}
  if(req.method==='GET'&&url.pathname==='/welcome.png'){try{const png=fs.readFileSync(path.join(ROOT,'4824A807-D8A7-419C-8207-7BA6E9D230F5.png'));res.writeHead(200,{'content-type':'image/png','content-length':png.length,'cache-control':'no-store, max-age=0'});return res.end(png)}catch(e){console.error('Welcome image error:',e.message);res.writeHead(500);return res.end('Image unavailable')}}
  const gameArtFiles=new Set([
