@@ -2,10 +2,10 @@ const http=require('http');const fs=require('fs');const path=require('path');
 const PORT=process.env.PORT||3000,TOKEN=process.env.TELEGRAM_BOT_TOKEN,SECRET=process.env.WEBHOOK_SECRET||'';
 const ROOT=__dirname,APP_URL=process.env.APP_URL||process.env.RENDER_EXTERNAL_URL||'https://game-hub-hhxl.onrender.com';
 const api=async(method,body)=>{const r=await fetch('https://api.telegram.org/bot'+TOKEN+'/'+method,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(body)});const j=await r.json();if(!j.ok)throw new Error(j.description||'Telegram API error');return j.result};
-const sendWelcome=async(chatId)=>{const keyboard={inline_keyboard:[[{text:'Открыть Game Hub',web_app:{url:APP_URL+'/'}}]]};return api('sendPhoto',{chat_id:chatId,photo:APP_URL+'/welcome.png?v=4',caption:'<b>Добро пожаловать в GAME HUB</b>\n\nТвой игровой центр в Telegram. Нажми кнопку ниже, чтобы открыть каталог.',parse_mode:'HTML',reply_markup:keyboard});return api('sendMessage',{chat_id:chatId,text:'<b>GAME HUB</b>\nТвой игровой центр в Telegram. Нажми кнопку ниже, чтобы открыть каталог.',parse_mode:'HTML',reply_markup:keyboard})};
+const sendWelcome=async(chatId)=>{const keyboard={inline_keyboard:[[{text:'Открыть Game Hub',web_app:{url:APP_URL+'/'}}]]};try{return await api('sendPhoto',{chat_id:chatId,photo:APP_URL+'/welcome.png?v=5',caption:'<b>Добро пожаловать в GAME HUB</b>\n\nТвой игровой центр в Telegram. Нажми кнопку ниже, чтобы открыть каталог.',parse_mode:'HTML',reply_markup:keyboard})}catch(photoError){console.error('Welcome photo failed, sending text fallback:',photoError.message);return api('sendMessage',{chat_id:chatId,text:'<b>Добро пожаловать в GAME HUB</b>\n\nТвой игровой центр в Telegram. Нажми кнопку ниже, чтобы открыть каталог.',parse_mode:'HTML',reply_markup:keyboard})}}
 const server=http.createServer(async(req,res)=>{
  const url=new URL(req.url,'http://localhost');
- if(req.method==='GET'&&url.pathname!=='/health'){
+ if(req.method==='GET'&&!['/health','/welcome.png'].includes(url.pathname)){
   const target=new URL(url.pathname+url.search,APP_URL.endsWith('/')?APP_URL:APP_URL+'/');
   res.writeHead(302,{'location':target.toString(),'cache-control':'no-store'});
   return res.end();
