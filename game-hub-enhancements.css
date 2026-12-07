@@ -174,3 +174,15 @@ body:after{opacity:.25;background-image:
 }
 @media(max-width:700px){body:before{filter:blur(26px);opacity:.4}body:after{opacity:.16}.game-card:before{opacity:.28}}
 @media(prefers-reduced-motion:reduce){body:before,body:after{animation:none!important}.game-card,.play-card,.sports-banner-link{transition:none!important}}
+
+
+/* Visibility fix: keep animated atmosphere above the body paint and behind app content */
+body:before,body:after{z-index:0!important}
+body> *{position:relative;z-index:1}
+/* Make depth visible on touch devices as well as desktop hover */
+.game-card{position:relative;transform-style:preserve-3d;box-shadow:0 16px 34px rgba(0,0,0,.48),0 0 0 1px rgba(142,190,255,.12),inset 0 1px rgba(255,255,255,.2)}
+.game-card:after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;box-shadow:inset 0 1px rgba(255,255,255,.2),inset 0 -18px 28px rgba(0,0,0,.18)}
+@media(max-width:700px){
+ .game-card{box-shadow:0 12px 26px rgba(0,0,0,.5),0 0 0 1px rgba(120,190,255,.18),inset 0 1px rgba(255,255,255,.2)}
+ .game-card:active{transform:perspective(700px) rotateX(1.5deg) scale(.975) translateY(2px);box-shadow:0 7px 16px rgba(0,0,0,.5),0 0 20px var(--glow)}
+}
