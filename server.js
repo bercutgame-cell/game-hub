@@ -41,6 +41,8 @@ const server=http.createServer(async(req,res)=>{
   }
  }
  const publicFiles=new Map([
+  ['/assets/hero-banner.webp',{file:'dist/assets/hero-banner.webp',type:'image/webp',cache:'public, max-age=31536000, immutable'}],
+  ['/assets/sports-banner.webp',{file:'dist/assets/sports-banner.webp',type:'image/webp',cache:'public, max-age=31536000, immutable'}],
   ['/game-hub-enhancements.css',{file:'game-hub-enhancements.css',type:'text/css; charset=utf-8',cache:'no-cache'}],
   ['/game-hub-enhancements.js',{file:'game-hub-enhancements.js',type:'application/javascript; charset=utf-8',cache:'no-cache'}],
   ['/64536265-CF44-4427-815D-CF81D2346666.png',{file:'64536265-CF44-4427-815D-CF81D2346666.png',type:'image/png',cache:'public, max-age=31536000, immutable'}],
