@@ -186,3 +186,46 @@ body> *{position:relative;z-index:1}
  .game-card{box-shadow:0 12px 26px rgba(0,0,0,.5),0 0 0 1px rgba(120,190,255,.18),inset 0 1px rgba(255,255,255,.2)}
  .game-card:active{transform:perspective(700px) rotateX(1.5deg) scale(.975) translateY(2px);box-shadow:0 7px 16px rgba(0,0,0,.5),0 0 20px var(--glow)}
 }
+
+
+/* GAME HUB VISIBLE ATMOSPHERE v5 — explicit layers for Telegram iOS */
+html,body{min-height:100%;background-color:#070817!important}
+body{position:relative!important;isolation:isolate!important;background-image:
+ radial-gradient(ellipse at 12% 18%,rgba(0,132,255,.30),transparent 34%),
+ radial-gradient(ellipse at 88% 26%,rgba(174,35,255,.28),transparent 36%),
+ radial-gradient(ellipse at 48% 88%,rgba(0,76,255,.24),transparent 40%),
+ linear-gradient(145deg,#07091b 0%,#0b1030 48%,#100722 100%)!important;
+ background-size:150% 150%!important;
+ animation:gh-body-colorflow 18s ease-in-out infinite alternate!important}
+@keyframes gh-body-colorflow{0%{background-position:0% 0%}50%{background-position:70% 35%}100%{background-position:100% 100%}}
+body:before{content:""!important;display:block!important;position:fixed!important;inset:-12%!important;z-index:0!important;pointer-events:none!important;
+ background:
+ radial-gradient(circle at 16% 22%,rgba(72,203,255,.48) 0 1.5px,transparent 3px),
+ radial-gradient(circle at 73% 62%,rgba(190,126,255,.48) 0 1.5px,transparent 3px),
+ radial-gradient(circle at 42% 84%,rgba(255,255,255,.38) 0 1px,transparent 2.5px),
+ radial-gradient(ellipse at 28% 35%,rgba(0,174,255,.16),transparent 34%),
+ radial-gradient(ellipse at 78% 72%,rgba(151,42,255,.18),transparent 38%)!important;
+ background-size:97px 113px,137px 149px,181px 167px,100% 100%,100% 100%!important;
+ filter:blur(.2px)!important;opacity:.72!important;animation:gh-visible-particles 22s linear infinite!important}
+body:after{content:""!important;display:block!important;position:fixed!important;inset:0!important;z-index:0!important;pointer-events:none!important;
+ background:linear-gradient(115deg,transparent 25%,rgba(59,184,255,.055) 48%,transparent 67%)!important;
+ background-size:220% 100%!important;animation:gh-light-sweep 12s ease-in-out infinite!important}
+@keyframes gh-visible-particles{from{transform:translate3d(0,0,0)}to{transform:translate3d(-44px,-82px,0)}}
+@keyframes gh-light-sweep{0%,100%{background-position:100% 0}50%{background-position:0 0}}
+body>main{position:relative!important;z-index:2!important}
+.game-card{position:relative!important;transform:perspective(1000px) rotateX(1.15deg)!important;transform-style:preserve-3d!important;
+ border:1px solid rgba(255,255,255,.26)!important;
+ box-shadow:0 20px 34px rgba(0,0,0,.52),0 0 0 1px rgba(120,190,255,.16),0 0 22px var(--glow),inset 0 1px 0 rgba(255,255,255,.36)!important}
+.game-card:before{content:""!important;display:block!important;position:absolute!important;inset:0!important;z-index:4!important;pointer-events:none!important;border-radius:inherit!important;
+ background:linear-gradient(128deg,rgba(255,255,255,.24),transparent 24%,transparent 66%,rgba(98,189,255,.18))!important;opacity:.8!important}
+.game-art img{transform:scale(1.045) translateZ(12px)!important;filter:saturate(1.24) contrast(1.08) drop-shadow(0 8px 12px rgba(0,0,0,.32))!important;animation:gh-art-float 8s ease-in-out infinite alternate!important}
+@keyframes gh-art-float{from{transform:scale(1.045) translateY(0) translateZ(12px)}to{transform:scale(1.075) translateY(-3px) translateZ(18px)}}
+.game-caption{transform:translateZ(24px)!important}
+.play-card{box-shadow:0 7px 18px rgba(0,0,0,.3),inset 0 1px rgba(255,255,255,.38)!important}
+.sports-banner-link{box-shadow:0 20px 42px rgba(0,0,0,.52),0 0 30px rgba(145,65,255,.3),inset 0 1px rgba(255,255,255,.3)!important}
+@media(max-width:700px){
+ body{background-size:180% 180%!important}
+ body:before{opacity:.82!important;background-size:79px 91px,113px 127px,151px 139px,100% 100%,100% 100%!important}
+ .game-card{transform:perspective(850px) rotateX(1.4deg)!important;box-shadow:0 17px 30px rgba(0,0,0,.58),0 0 0 1px rgba(160,205,255,.24),0 0 18px var(--glow),inset 0 1px rgba(255,255,255,.34)!important}
+ .game-art img{animation-duration:9s!important}
+}
