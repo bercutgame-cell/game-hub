@@ -91,4 +91,4 @@ document.querySelectorAll('[data-lang]').forEach(b=>b.addEventListener('click',(
 function openDetail(k){document.getElementById('detailTitle').textContent=k==='sports'?'Спортивные события':k.toUpperCase();document.getElementById('detail').style.display='block';document.getElementById('detail').scrollIntoView({behavior:'smooth'})}
 document.querySelectorAll('[data-open]').forEach(b=>b.addEventListener('click',()=>openDetail(b.dataset.open)));;
 const menuToggle=document.getElementById('menuToggle'),mobilePop=document.getElementById('mobilePop');menuToggle.addEventListener('click',()=>{const open=mobilePop.classList.toggle('open');menuToggle.setAttribute('aria-expanded',String(open));});document.querySelectorAll('[data-scroll]').forEach(b=>b.addEventListener('click',()=>{mobilePop.classList.remove('open');menuToggle.setAttribute('aria-expanded','false');document.getElementById(b.dataset.scroll).scrollIntoView({behavior:'smooth'});}));
-</script><script src="/game-hub-enhancements.js?v=5"></script></body></html>
+</script><script src="/game-hub-enhancements.js?v=6"></script></body></html>
