@@ -60,83 +60,10 @@
   backdrop.addEventListener("click", event => { if (event.target === backdrop) closeModal(); });
   document.addEventListener("keydown", event => { if (event.key === "Escape" && backdrop.classList.contains("open")) closeModal(); });
 
-  // Two-second image carousel: automatic rotation, dots and touch-swipe navigation.
+  // Static preloaded hero banner; no delayed image rotation.
   const hero = document.querySelector(".hero");
-  if (!hero) return;
-  const sportsUrl = "https://r1wqqtz.com/v3/landing-page/casino?p=evxw";
-  const originalBackground = getComputedStyle(hero).backgroundImage;
-  const slides = [
-    { image: originalBackground, url: null, label: "Главный баннер GAME HUB" },
-    { image: 'url("/E90F3C8E-5CD0-42DF-B859-7AFCAABC95B0.png")', url: sportsUrl, label: "Спортивные события — регистрация" }
-  ];
-  const dots = document.createElement("div");
-  dots.className = "hero-dots";
-  dots.setAttribute("aria-label", "Слайды баннера");
-  slides.forEach((slide, i) => {
-    const dot = document.createElement("button");
-    dot.className = "hero-dot" + (i === 0 ? " active" : "");
-    dot.type = "button";
-    dot.setAttribute("aria-label", slide.label);
-    dot.addEventListener("click", event => { event.stopPropagation(); showSlide(i, true); });
-    dots.appendChild(dot);
-  });
-  hero.appendChild(dots);
-  let current = 0;
-  let timer = null;
-  let startX = 0;
-  let startY = 0;
-  let moved = false;
-  function showSlide(index, resetTimer) {
-    current = (index + slides.length) % slides.length;
-    hero.classList.add("is-switching");
-    window.setTimeout(() => {
-      hero.style.backgroundImage = slides[current].image;
-      dots.querySelectorAll(".hero-dot").forEach((dot, i) => dot.classList.toggle("active", i === current));
-      hero.classList.remove("is-switching");
-    }, 90);
-    if (resetTimer) restartTimer();
-  }
-  function restartTimer() {
-    window.clearInterval(timer);
-    timer = window.setInterval(() => showSlide(current + 1, false), 2000);
-  }
-  function openCurrentSlide() {
-    const url = slides[current].url;
-    if (url) {
-      const webApp = window.Telegram && window.Telegram.WebApp;
-      if (webApp && typeof webApp.openLink === "function") webApp.openLink(url);
-      else window.open(url, "_blank", "noopener,noreferrer");
-    } else {
-      document.getElementById("games").scrollIntoView({ behavior: "smooth" });
-    }
-  }
-  hero.addEventListener("click", event => {
-    if (event.target.closest(".hero-dot")) return;
-    if (moved) { moved = false; return; }
-    openCurrentSlide();
-  });
-  hero.addEventListener("pointerdown", event => {
-    startX = event.clientX;
-    startY = event.clientY;
-    moved = false;
-  }, { passive: true });
-  hero.addEventListener("pointerup", event => {
-    const dx = event.clientX - startX;
-    const dy = event.clientY - startY;
-    if (Math.abs(dx) > 35 && Math.abs(dx) > Math.abs(dy) * 1.2) {
-      moved = true;
-      showSlide(current + (dx < 0 ? 1 : -1), true);
-    }
-  }, { passive: true });
-  let touchStartX = 0;
-  hero.addEventListener("touchstart", event => { touchStartX = event.changedTouches[0].clientX; }, { passive: true });
-  hero.addEventListener("touchend", event => {
-    const dx = event.changedTouches[0].clientX - touchStartX;
-    if (Math.abs(dx) > 35) { moved = true; showSlide(current + (dx < 0 ? 1 : -1), true); }
-  }, { passive: true });
-  restartTimer();
-  document.addEventListener("visibilitychange", () => {
-    if (document.hidden) window.clearInterval(timer);
-    else restartTimer();
+  if (hero) hero.addEventListener("click", event => {
+    if (event.target.closest(".hero-play")) return;
+    document.getElementById("games")?.scrollIntoView({ behavior: "smooth" });
   });
 })();
