@@ -14,8 +14,8 @@ try{
   if(!card){card=document.createElement('article');card.className='game-card '+(g.theme||'cyan');const art=document.createElement('div');art.className='game-art';const img=document.createElement('img');art.append(img);const cap=document.createElement('div');cap.className='game-caption';cap.innerHTML='<h3></h3><p></p><button class="play-card"><span>▶</span> Играть</button>';card.append(art,cap);grid.append(card)}
   card.hidden=false;const h=card.querySelector('h3'),p=card.querySelector('p'),btn=card.querySelector('[data-open]')||card.querySelector('.play-card'),art=card.querySelector('.game-art'),img=art?.querySelector('img');
   if(h)h.textContent=g.title||'';if(p)p.textContent=g.description||'';
-  if(img&&g.image_url){img.src=g.image_url;img.alt=g.title||''}else if(img&&!g.image_url&&g.id!=='subway'){img.removeAttribute('src')}
-  if(art&&g.image_url&&g.id==='subway'){art.style.backgroundImage='';art.style.backgroundColor=''}
+  if(art&&g.image_url){let displayImg=img;if(!displayImg){displayImg=document.createElement('img');displayImg.loading='eager';displayImg.decoding='async';art.appendChild(displayImg)}displayImg.src=g.image_url;displayImg.alt=g.title||'';displayImg.style.cssText='display:block;width:100%;height:100%;object-fit:cover;object-position:center'}else if(img&&!g.image_url&&g.id!=='subway'){img.removeAttribute('src')}
+  if(art&&g.image_url&&g.id==='subway'){art.style.backgroundImage='none';art.style.backgroundColor='#082044'}
   if(btn){btn.dataset.open=g.id;btn.onclick=null;btn.replaceWith(btn.cloneNode(true));const live=card.querySelector('.play-card');if(g.target_url){live.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();location.href=g.target_url})}else{live.removeAttribute('onclick');}}
   const [theme,artClass]=known[g.id]||[g.theme||'cyan',''];card.classList.remove('pink','blue','gold','cyan');card.classList.add(theme);if(art&&artClass&&!art.classList.contains(artClass))art.classList.add(artClass);
  });
