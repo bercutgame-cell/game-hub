@@ -240,3 +240,18 @@ body>main{position:relative!important;z-index:2!important}
 .subway-coin{position:absolute;color:#ffdf3d;font-size:26px;text-shadow:0 0 12px #fff29a}
 .coin-one{left:43%;top:28%}.coin-two{left:56%;top:40%}.coin-three{left:68%;top:22%}
 .subway-rail{position:absolute;left:0;right:0;bottom:0;height:7px;background:linear-gradient(90deg,#d9e8f4,#5b7189,#d9e8f4);box-shadow:0 -4px 15px rgba(255,255,255,.35)}
+
+
+/* Performance pass: smooth interactions without continuous GPU-heavy effects */
+html{scroll-behavior:smooth;-webkit-overflow-scrolling:touch}
+body{animation:none!important;background-size:100% 100%!important}
+body:before,body:after{animation:none!important;will-change:auto!important}
+.game-card{transform:none!important;transition:transform .22s ease,box-shadow .22s ease!important;backface-visibility:hidden}
+.game-art img{animation:none!important;transform:scale(1.025) translateZ(0)!important;filter:saturate(1.16) contrast(1.06)!important;transition:transform .28s ease,filter .28s ease!important;will-change:auto!important}
+.game-card:active{transform:scale(.985)!important}
+.play-card,.sports-banner-link{transition:transform .2s ease,filter .2s ease!important;will-change:auto!important}
+.hero-slide-layer{transition:opacity .6s ease!important;will-change:opacity}
+.game-modal-backdrop{overscroll-behavior:contain}
+button,a{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+@media(hover:hover) and (pointer:fine){.game-card:hover{transform:translateY(-3px)!important}.game-card:hover .game-art img{transform:scale(1.055) translateZ(0)!important}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.hero-slide-layer,.game-card,.game-art img,.play-card,.sports-banner-link{transition:none!important}}
