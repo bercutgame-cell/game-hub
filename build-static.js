@@ -48,15 +48,13 @@ async function main() {
     console.log(outputName + ": " + size + " bytes");
   }
 
-  const heroSource = path.join(root, "64536265-CF44-4427-815D-CF81D2346666.png");
-  if (fs.existsSync(heroSource)) {
-    const heroOutput = path.join(assets, "hero-banner.jpg");
-    await sharp(heroSource)
-      .rotate()
-      .resize({ width: 1800, withoutEnlargement: true })
-      .jpeg({ quality: 92, mozjpeg: true, progressive: true, chromaSubsampling: "4:4:4" })
-      .toFile(heroOutput);
-    console.log("hero-banner.jpg: " + fs.statSync(heroOutput).size + " bytes");
+  const heroSource = path.join(root, "1B5BFF0D-D966-44E5-8667-9BDDBD607FC3.png");
+  const sportsSource = path.join(root, "E90F3C8E-5CD0-42DF-B859-7AFCAABC95B0.png");
+  for (const [source, outputName] of [[heroSource, "hero-banner.webp"], [sportsSource, "sports-banner.webp"]]) {
+    if (!fs.existsSync(source)) throw new Error("Missing banner artwork: " + path.basename(source));
+    const output = path.join(assets, outputName);
+    await sharp(source).rotate().resize({ width: 1800, withoutEnlargement: true }).webp({ quality: 90, effort: 5, smartSubsample: true }).toFile(output);
+    console.log(outputName + ": " + fs.statSync(output).size + " bytes");
   }
   console.log("GAME HUB static build complete.");
 }
