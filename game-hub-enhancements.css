@@ -37,3 +37,43 @@
  .game-modal-body{padding:18px}
 }
 @media(prefers-reduced-motion:reduce){.hero,.hero h1,.hero p,.game-modal,.game-modal-backdrop,.hero-dot{transition:none!important}}
+
+
+/* Approved GAME HUB hero banner uploaded by user */
+.hero{
+  min-height:260px;
+  padding:0;
+  background-image:url("/64536265-CF44-4427-815D-CF81D2346666.png");
+  background-position:center;
+  background-repeat:no-repeat;
+  background-size:100% 100%;
+  border-color:rgba(105,83,255,.8);
+}
+.hero:before,.hero:after{display:none!important;content:none!important}
+.hero h1,.hero p{display:none!important}
+.hero .hero-play{
+  position:absolute;
+  z-index:6;
+  left:6%;
+  top:62%;
+  width:31%;
+  height:25%;
+  min-width:0;
+  padding:0;
+  opacity:0;
+  cursor:pointer;
+}
+.hero .hero-kicker,.hero .hero-dots{display:none!important}
+@media(max-width:700px){
+  .hero{
+    min-height:170px;
+    background-size:auto 100%;
+    background-position:center;
+  }
+  .hero .hero-play{
+    left:5%;
+    top:61%;
+    width:38%;
+    height:27%;
+  }
+}
