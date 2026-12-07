@@ -5,7 +5,7 @@
   "description": "GAME HUB Telegram HTML Widget bot",
   "main": "server.js",
   "scripts": {
-    "start": "node server.js"
+    "start": "node build-static.js && node server.js"
   },
   "engines": {
     "node": ">=20"
