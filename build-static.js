@@ -8,7 +8,8 @@ const gameImages = [
   ["4050E577-1462-49C1-AE1B-7F39E2A042AF.png", "game-aviator.jpg"],
   ["7DC1EFC9-273A-4CBB-B5F5-6EA64064C98D.png", "game-falling-pickaxe.jpg"],
   ["6C8BC42B-9072-4DB2-926A-9C387455FD7A.png", "game-tower-rush.jpg"],
-  ["4A86C68E-92E4-408C-937D-2E3E3F9BE2D5.png", "game-avia-masters-2.jpg"]
+  ["4A86C68E-92E4-408C-937D-2E3E3F9BE2D5.png", "game-avia-masters-2.jpg"],
+  ["assets/IMG_0966.webp", "game-subway-surfers.jpg"]
 ];
 
 async function copyPublicFiles(dir, relative = "") {
