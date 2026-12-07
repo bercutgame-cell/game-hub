@@ -43,7 +43,8 @@ const server=http.createServer(async(req,res)=>{
  const publicFiles=new Map([
   ['/game-hub-enhancements.css',{file:'game-hub-enhancements.css',type:'text/css; charset=utf-8',cache:'no-cache'}],
   ['/game-hub-enhancements.js',{file:'game-hub-enhancements.js',type:'application/javascript; charset=utf-8',cache:'no-cache'}],
-  ['/64536265-CF44-4427-815D-CF81D2346666.png',{file:'64536265-CF44-4427-815D-CF81D2346666.png',type:'image/png',cache:'public, max-age=31536000, immutable'}]
+  ['/64536265-CF44-4427-815D-CF81D2346666.png',{file:'64536265-CF44-4427-815D-CF81D2346666.png',type:'image/png',cache:'public, max-age=31536000, immutable'}],
+  ['/E90F3C8E-5CD0-42DF-B859-7AFCAABC95B0.png',{file:'E90F3C8E-5CD0-42DF-B859-7AFCAABC95B0.png',type:'image/png',cache:'public, max-age=31536000, immutable'}]
  ]);
  const publicFile=publicFiles.get(url.pathname);
  if(req.method==='GET'&&publicFile){
