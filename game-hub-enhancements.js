@@ -60,21 +60,15 @@
   backdrop.addEventListener("click", event => { if (event.target === backdrop) closeModal(); });
   document.addEventListener("keydown", event => { if (event.key === "Escape" && backdrop.classList.contains("open")) closeModal(); });
 
-  // Three-second rotating hero promotions. No unverified bonus amounts or promises.
+  // Two-second image carousel: automatic rotation, dots and touch-swipe navigation.
   const hero = document.querySelector(".hero");
   if (!hero) return;
-  const h1 = hero.querySelector("h1");
-  const p = hero.querySelector("p");
-  const play = hero.querySelector(".hero-play");
+  const sportsUrl = "https://r1wqqtz.com/v3/landing-page/casino?p=evxw";
+  const originalBackground = getComputedStyle(hero).backgroundImage;
   const slides = [
-    { kicker: "GAME HUB", title: 'GAME <span>HUB</span>', text: "Игры и спортивные события<br>в одном месте", button: "▶ PLAY NOW", game: null },
-    { kicker: "AVIATOR", title: 'ГОТОВ <span>К ПОЛЁТУ?</span>', text: "Откройте Aviator и ознакомьтесь с инструкцией", button: "УЗНАТЬ БОЛЬШЕ", game: "aviator" },
-    { kicker: "НОВЫЕ ПРЕДЛОЖЕНИЯ", title: 'АКЦИИ <span>И БОНУСЫ</span>', text: "Информация о предложениях появится после подтверждения условий", button: "СМОТРЕТЬ ИГРЫ", game: null }
+    { image: originalBackground, url: null, label: "Главный баннер GAME HUB" },
+    { image: 'url("/E90F3C8E-5CD0-42DF-B859-7AFCAABC95B0.png")', url: sportsUrl, label: "Спортивные события — регистрация" }
   ];
-  const kicker = document.createElement("span");
-  kicker.className = "hero-kicker";
-  kicker.textContent = slides[0].kicker;
-  h1.before(kicker);
   const dots = document.createElement("div");
   dots.className = "hero-dots";
   dots.setAttribute("aria-label", "Слайды баннера");
@@ -82,33 +76,64 @@
     const dot = document.createElement("button");
     dot.className = "hero-dot" + (i === 0 ? " active" : "");
     dot.type = "button";
-    dot.setAttribute("aria-label", "Баннер " + (i + 1));
-    dot.addEventListener("click", () => showSlide(i, true));
+    dot.setAttribute("aria-label", slide.label);
+    dot.addEventListener("click", event => { event.stopPropagation(); showSlide(i, true); });
     dots.appendChild(dot);
   });
   hero.appendChild(dots);
   let current = 0;
   let timer = null;
+  let startX = 0;
+  let startY = 0;
+  let moved = false;
   function showSlide(index, resetTimer) {
     current = (index + slides.length) % slides.length;
-    const slide = slides[current];
     hero.classList.add("is-switching");
     window.setTimeout(() => {
-      kicker.textContent = slide.kicker;
-      h1.innerHTML = slide.title;
-      p.innerHTML = slide.text;
-      play.textContent = slide.button;
-      play.onclick = () => slide.game ? openGame(slide.game) : document.getElementById("games").scrollIntoView({ behavior: "smooth" });
-      dots.querySelectorAll(".hero-dot").forEach((d, i) => d.classList.toggle("active", i === current));
+      hero.style.backgroundImage = slides[current].image;
+      dots.querySelectorAll(".hero-dot").forEach((dot, i) => dot.classList.toggle("active", i === current));
       hero.classList.remove("is-switching");
-    }, 140);
+    }, 90);
     if (resetTimer) restartTimer();
   }
   function restartTimer() {
     window.clearInterval(timer);
-    timer = window.setInterval(() => showSlide(current + 1, false), 3000);
+    timer = window.setInterval(() => showSlide(current + 1, false), 2000);
   }
-  play.onclick = () => document.getElementById("games").scrollIntoView({ behavior: "smooth" });
+  function openCurrentSlide() {
+    const url = slides[current].url;
+    if (url) {
+      const webApp = window.Telegram && window.Telegram.WebApp;
+      if (webApp && typeof webApp.openLink === "function") webApp.openLink(url);
+      else window.open(url, "_blank", "noopener,noreferrer");
+    } else {
+      document.getElementById("games").scrollIntoView({ behavior: "smooth" });
+    }
+  }
+  hero.addEventListener("click", event => {
+    if (event.target.closest(".hero-dot")) return;
+    if (moved) { moved = false; return; }
+    openCurrentSlide();
+  });
+  hero.addEventListener("pointerdown", event => {
+    startX = event.clientX;
+    startY = event.clientY;
+    moved = false;
+  }, { passive: true });
+  hero.addEventListener("pointerup", event => {
+    const dx = event.clientX - startX;
+    const dy = event.clientY - startY;
+    if (Math.abs(dx) > 35 && Math.abs(dx) > Math.abs(dy) * 1.2) {
+      moved = true;
+      showSlide(current + (dx < 0 ? 1 : -1), true);
+    }
+  }, { passive: true });
+  let touchStartX = 0;
+  hero.addEventListener("touchstart", event => { touchStartX = event.changedTouches[0].clientX; }, { passive: true });
+  hero.addEventListener("touchend", event => {
+    const dx = event.changedTouches[0].clientX - touchStartX;
+    if (Math.abs(dx) > 35) { moved = true; showSlide(current + (dx < 0 ? 1 : -1), true); }
+  }, { passive: true });
   restartTimer();
   document.addEventListener("visibilitychange", () => {
     if (document.hidden) window.clearInterval(timer);
