@@ -23,7 +23,7 @@ const server=http.createServer(async(req,res)=>{
   res.writeHead(302,{'location':target,'cache-control':'no-store'});return res.end();
  }
  if(req.method==='POST'&&url.pathname==='/api/track/open'){
-  try{const body=await readJson(req),user=verifyWebAppData(body.initData);if(!user?.id){res.writeHead(401,{'content-type':'application/json'});return res.end(JSON.stringify({ok:false,error:'invalid_telegram_session'}))}
+  try{const body=await readJson(req),user=verifyWebAppData(body.initData);if(!user?.id){console.error('Analytics open rejected: initData missing or signature invalid; length='+String(body.initData||'').length);res.writeHead(401,{'content-type':'application/json'});return res.end(JSON.stringify({ok:false,error:'invalid_telegram_session'}))}
    await upsertUser(user);if(pool)await pool.query("INSERT INTO gh_events(telegram_id,event_type) VALUES($1,'app_open')",[String(user.id)]);
    res.writeHead(200,{'content-type':'application/json','cache-control':'no-store'});return res.end(JSON.stringify({ok:true,token:makeClickToken(user.id)}));
   }catch(e){console.error('App tracking failed:',e.message);res.writeHead(503,{'content-type':'application/json'});return res.end(JSON.stringify({ok:false}))}
