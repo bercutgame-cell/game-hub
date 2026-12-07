@@ -1,10 +1,10 @@
 const {Pool}=require('pg');
 const crypto=require('crypto');
-const pool=process.env.DATABASE_URL?new Pool({connectionString:process.env.DATABASE_URL,ssl:process.env.DATABASE_URL.includes('localhost')?false:{rejectUnauthorized:false},max:3}):null;
+const pool=process.env.GAME_HUB_DATABASE_URL?new Pool({connectionString:process.env.GAME_HUB_DATABASE_URL,ssl:process.env.GAME_HUB_DATABASE_URL.includes('localhost')?false:{rejectUnauthorized:false},max:3}):null;
 const sessions=new Map();
 let schemaReady=null;
 async function ensureSchema(){
- if(!pool) throw new Error('DATABASE_URL is not configured');
+ if(!pool) throw new Error('GAME_HUB_DATABASE_URL is not configured');
  if(!schemaReady) schemaReady=pool.query(`
  CREATE SCHEMA IF NOT EXISTS game_hub;
  CREATE TABLE IF NOT EXISTS game_hub.content_items(
@@ -44,6 +44,6 @@ async function handleAdminRequest(req,res,url){
   if(m&&req.method==='PUT'){const v=await body(req);if(!['game','banner','tile'].includes(v.kind)||!String(v.title||'').trim())return send(res,400,{error:'Укажите тип и название'});if((v.image_data||'').length>7*1024*1024)return send(res,413,{error:'Изображение слишком большое'});const q=await pool.query('UPDATE game_hub.content_items SET kind=$1,title=$2,description=$3,image_data=$4,target_url=$5,category=$6,sort_order=$7,active=$8,updated_at=NOW() WHERE id=$9 RETURNING *',[v.kind,String(v.title).trim(),v.description||'',v.image_data||'',v.target_url||'',v.category||'',Number(v.sort_order)||0,v.active!==false,m[1]]);return q.rowCount?send(res,200,{item:q.rows[0]}):send(res,404,{error:'Не найдено'})}
   if(m&&req.method==='DELETE'){const q=await pool.query('DELETE FROM game_hub.content_items WHERE id=$1',[m[1]]);return send(res,q.rowCount?200:404,{ok:!!q.rowCount})}
   return send(res,404,{error:'Not found'});
- }catch(e){console.error('GAME HUB admin API:',e.message);return send(res,503,{error:'Ошибка хранилища. Проверьте DATABASE_URL и доступ базы.'})}
+ }catch(e){console.error('GAME HUB admin API:',e.message);return send(res,503,{error:'Ошибка хранилища. Проверьте GAME_HUB_DATABASE_URL и доступ базы.'})}
 }
 module.exports={handleAdminRequest};
