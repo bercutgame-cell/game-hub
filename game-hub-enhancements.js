@@ -60,10 +60,34 @@
   backdrop.addEventListener("click", event => { if (event.target === backdrop) closeModal(); });
   document.addEventListener("keydown", event => { if (event.key === "Escape" && backdrop.classList.contains("open")) closeModal(); });
 
-  // Static preloaded hero banner; no delayed image rotation.
+  // Two preloaded hero slides with a smooth crossfade every 2.5 seconds.
   const hero = document.querySelector(".hero");
-  if (hero) hero.addEventListener("click", event => {
-    if (event.target.closest(".hero-play")) return;
-    document.getElementById("games")?.scrollIntoView({ behavior: "smooth" });
-  });
+  if (hero) {
+    const slides = ["/assets/hero-previous.webp", "/assets/hero-banner.webp"];
+    const layers = slides.map((src, index) => {
+      const layer = document.createElement("div");
+      layer.className = "hero-slide-layer" + (index === 0 ? " is-active" : "");
+      layer.setAttribute("aria-hidden", "true");
+      layer.style.backgroundImage = 'url("' + src + '")';
+      hero.prepend(layer);
+      return layer;
+    });
+    let active = 0;
+    const rotate = () => {
+      active = (active + 1) % layers.length;
+      layers.forEach((layer, index) => layer.classList.toggle("is-active", index === active));
+    };
+    const timer = window.setInterval(() => {
+      if (!document.hidden) rotate();
+    }, 2500);
+    document.addEventListener("visibilitychange", () => {
+      if (!document.hidden) {
+        // Keep the cadence stable when returning to the app.
+      }
+    });
+    hero.addEventListener("click", event => {
+      if (event.target.closest(".hero-play")) return;
+      document.getElementById("games")?.scrollIntoView({ behavior: "smooth" });
+    });
+  }
 })();
