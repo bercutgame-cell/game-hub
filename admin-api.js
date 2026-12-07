@@ -2,7 +2,7 @@ const crypto=require('crypto');
 const OWNER='bercutgame-cell',REPO='game-hub-content',BRANCH='main',API='https://api.github.com';
 const RAW='https://raw.githubusercontent.com/'+OWNER+'/'+REPO+'/'+BRANCH+'/content.json';
 const sessions=new Map(),token=()=>process.env.GH_CONTENT_TOKEN||'';
-function send(res,status,obj,headers={}){res.writeHead(status,{'content-type':'application/json; charset=utf-8','cache-control':'no-store',...headers});res.end(JSON.stringify(obj))}
+function send(res,status,obj,headers={}){res.writeHead(status,{'content-type':'application/json; charset=utf-8','cache-control':'no-store',...headers});res.end(JSON.stringify(obj));return true}
 async function readBody(req){let s='';for await(const c of req){s+=c;if(s.length>9*1024*1024)throw new Error('Request too large')}return JSON.parse(s||'{}')}
 function cookie(req){const m=(req.headers.cookie||'').match(/(?:^|; )gh_admin=([^;]+)/);return m?decodeURIComponent(m[1]):''}
 function authed(req){const id=cookie(req),exp=sessions.get(id);if(!exp||exp<Date.now()){sessions.delete(id);return false}return true}
