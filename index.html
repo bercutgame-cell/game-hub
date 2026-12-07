@@ -59,7 +59,8 @@
 
 /* Square game tiles: artwork fills the tile, information sits on a bottom glass panel */
 .game-card{position:relative;aspect-ratio:1/1;min-width:0;isolation:isolate;border-radius:22px}
-.game-art{position:absolute;inset:0;height:auto;z-index:-1;background:#09152e}
+.game-art{position:absolute;inset:0;height:auto;z-index:0;background:#09152e}
+.game-caption{z-index:1}
 .game-art img{width:100%;height:100%;object-fit:cover;filter:saturate(1.13) contrast(1.06)}
 .game-art:after{content:"";position:absolute;inset:28% 0 0;background:linear-gradient(180deg,transparent 0%,rgba(4,9,25,.24) 28%,rgba(4,9,25,.96) 100%);pointer-events:none}
 .game-caption{position:absolute;left:0;right:0;bottom:0;padding:13px 14px 14px;background:linear-gradient(180deg,transparent,rgba(5,10,28,.2) 6%,rgba(5,10,28,.92) 36%);backdrop-filter:blur(2px)}
