@@ -13,28 +13,6 @@
     tower: "https://r1wqqtz.com/v3/5768/tower-rush?p=jl1a",
     avia: "https://r1wqqtz.com/v3/5651/landing-aviamasters-demo?p=lmrj"
   };
-  let trackingToken = null;
-  const tgApp = () => window.Telegram && window.Telegram.WebApp;
-  const trackedUrl = key => "/go/" + key + (trackingToken ? "?t=" + encodeURIComponent(trackingToken) : "");
-  const sendOpenEvent = async () => {
-    const app = tgApp();
-    if (!app || !app.initData) { console.warn("[GAME HUB analytics] Telegram initData is not available"); return; }
-    app.ready();
-    try {
-      const response = await fetch("/api/track/open", {method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({initData:app.initData}),cache:"no-store"});
-      const result = await response.json().catch(()=>({}));
-      if (response.ok && result.ok) {
-        trackingToken = result.token;
-        const banner = document.querySelector(".sports-banner-link");
-        if (banner) banner.href = trackedUrl("sports");
-        console.info("[GAME HUB analytics] app open recorded");
-      } else {
-        console.error("[GAME HUB analytics] open event rejected", response.status, result.error || "unknown");
-      }
-    } catch (error) { console.error("[GAME HUB analytics] request failed", error); }
-  };
-  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", sendOpenEvent, {once:true});
-  else sendOpenEvent();
   const backdrop = document.createElement("div");
   backdrop.className = "game-modal-backdrop";
   backdrop.id = "gameModalBackdrop";
@@ -58,8 +36,8 @@
     cta.textContent = url ? "Перейти к регистрации" : "Ссылка появится позже";
     cta.onclick = url ? () => {
       const webApp = window.Telegram && window.Telegram.WebApp;
-      if (webApp && typeof webApp.openLink === "function") webApp.openLink(trackedUrl(key));
-      else window.open(trackedUrl(key), "_blank", "noopener,noreferrer");
+      if (webApp && typeof webApp.openLink === "function") webApp.openLink(url);
+      else window.open(url, "_blank", "noopener,noreferrer");
     } : null;
     backdrop.classList.add("open");
     document.body.style.overflow = "hidden";
