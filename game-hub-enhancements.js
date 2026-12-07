@@ -40,8 +40,8 @@
     cta.textContent = url ? "Перейти к регистрации" : "Ссылка появится позже";
     cta.onclick = url ? () => {
       const webApp = window.Telegram && window.Telegram.WebApp;
-      if (webApp && typeof webApp.openLink === "function") webApp.openLink(url);
-      else window.open(url, "_blank", "noopener,noreferrer");
+      if (webApp && typeof webApp.openLink === "function") webApp.openLink(trackedUrl(key));
+      else window.open(trackedUrl(key), "_blank", "noopener,noreferrer");
     } : null;
     backdrop.classList.add("open");
     document.body.style.overflow = "hidden";
