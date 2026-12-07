@@ -20,7 +20,7 @@ async function handleAdminRequest(req,res,url){
  if(p==='/api/admin/logout'&&req.method==='POST'){sessions.delete(cookie(req));return send(res,200,{ok:true},{'set-cookie':'gh_admin=; HttpOnly; Secure; SameSite=Strict; Path=/; Max-Age=0'})}
  if(!authed(req))return send(res,401,{error:'Требуется вход'});
  try{
-  if(p==='/api/admin/site'&&req.method==='GET'){const {data}=await publicSite();return send(res,200,{site:data})}
+  if(p==='/api/admin/site'&&req.method==='GET'){const data=await publicSite();return send(res,200,{site:data})}
   if(p==='/api/admin/site'&&req.method==='PUT'){const v=await readBody(req);if(!v||!Array.isArray(v.games)||!v.hero||!v.branding) return send(res,400,{error:'Некорректная структура настроек'});const old=await writableSite();await saveSite(v,old.sha,'Update GAME HUB app content');return send(res,200,{ok:true,site:v})}
   if(p==='/api/admin/upload'&&req.method==='POST'){const v=await readBody(req);if(!v.image_data)return send(res,400,{error:'Выберите изображение'});const image_url=await uploadImage(v.image_data);return send(res,201,{image_url})}
   return send(res,404,{error:'Not found'});
