@@ -16,7 +16,7 @@ const server=http.createServer(async(req,res)=>{
  if(req.method==='GET'&&gameArtFiles.has(url.pathname)){
   try{
    const image=fs.readFileSync(path.join(ROOT,path.basename(url.pathname)));
-   res.writeHead(200,{'content-type':'image/png','content-length':image.length,'cache-control':'public, max-age=3600'});
+   res.writeHead(200,{'content-type':'image/png','content-length':image.length,'cache-control':'public, max-age=31536000, immutable'});
    return res.end(image);
   }catch(e){
    console.error('Game artwork error:',url.pathname,e.message);
@@ -38,7 +38,7 @@ const server=http.createServer(async(req,res)=>{
  const publicFiles=new Map([
   ['/game-hub-enhancements.css',{file:'game-hub-enhancements.css',type:'text/css; charset=utf-8',cache:'no-cache'}],
   ['/game-hub-enhancements.js',{file:'game-hub-enhancements.js',type:'application/javascript; charset=utf-8',cache:'no-cache'}],
-  ['/64536265-CF44-4427-815D-CF81D2346666.png',{file:'64536265-CF44-4427-815D-CF81D2346666.png',type:'image/png',cache:'public, max-age=3600'}]
+  ['/64536265-CF44-4427-815D-CF81D2346666.png',{file:'64536265-CF44-4427-815D-CF81D2346666.png',type:'image/png',cache:'public, max-age=31536000, immutable'}]
  ]);
  const publicFile=publicFiles.get(url.pathname);
  if(req.method==='GET'&&publicFile){
