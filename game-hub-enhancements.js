@@ -15,7 +15,7 @@
   };
   let trackingToken = null;
   const tg = window.Telegram && window.Telegram.WebApp;
-  if (tg) { tg.ready(); fetch("/api/track/open",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({initData:tg.initData})}).then(r=>r.ok?r.json():null).then(d=>{if(d&&d.ok)trackingToken=d.token}).catch(()=>{}); }
+  if (tg) { tg.ready(); fetch("/api/track/open",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({initData:tg.initData})}).then(r=>r.ok?r.json():null).then(d=>{if(d&&d.ok){trackingToken=d.token;const banner=document.querySelector(".sports-banner-link");if(banner)banner.href=trackedUrl("sports")}}).catch(()=>{}); }
   const trackedUrl = key => "/go/" + key + (trackingToken ? "?t=" + encodeURIComponent(trackingToken) : "");
   const backdrop = document.createElement("div");
   backdrop.className = "game-modal-backdrop";
@@ -64,7 +64,7 @@
   backdrop.addEventListener("click", event => { if (event.target === backdrop) closeModal(); });
   document.addEventListener("keydown", event => { if (event.key === "Escape" && backdrop.classList.contains("open")) closeModal(); });
 
-  const sportsLink = document.querySelector(".sports-banner-link");\n  if (sportsLink) sportsLink.href = trackedUrl("sports");\n\n  // Two preloaded hero slides with a smooth crossfade every 2.5 seconds.
+  const sportsLink = document.querySelector(".sports-banner-link");\n  if (sportsLink) sportsLink.href = trackedUrl("sports");\n\n  const sportsLink = document.querySelector(".sports-banner-link");\n  if (sportsLink) sportsLink.href = trackedUrl("sports");\n\n  // Two preloaded hero slides with a smooth crossfade every 2.5 seconds.
   const hero = document.querySelector(".hero");
   if (hero) {
     const slides = ["/assets/hero-previous.webp", "/assets/hero-banner.webp"];
