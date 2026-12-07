@@ -11,7 +11,7 @@ const sendWelcome=async(chatId)=>{const keyboard={inline_keyboard:[[{text:'От�
 const server=http.createServer(async(req,res)=>{
  const url=new URL(req.url,'http://localhost');
  if(await handleAdminRequest(req,res,url))return;
- const localAssetPaths=new Set(['/','/index.html','/game-hub-enhancements.css','/game-hub-enhancements.js','/assets/hero-banner.webp','/assets/hero-previous.webp','/assets/sports-banner.webp','/assets/game-aviator.jpg','/assets/game-falling-pickaxe.jpg','/assets/game-tower-rush.jpg','/assets/game-avia-masters-2.jpg','/assets/game-subway-surfers.jpg','/assets/IMG_0966.webp','/subway-surfers.webp','/64536265-CF44-4427-815D-CF81D2346666.png','/E90F3C8E-5CD0-42DF-B859-7AFCAABC95B0.png','/4050E577-1462-49C1-AE1B-7F39E2A042AF.png','/7DC1EFC9-273A-4CBB-B5F5-6EA64064C98D.png','/6C8BC42B-9072-4DB2-926A-9C387455FD7A.png','/4A86C68E-92E4-408C-937D-2E3E3F9BE2D5.png']);
+ const localAssetPaths=new Set(['/','/index.html','/game-hub-enhancements.css','/game-hub-enhancements.js','/game-hub-admin-content.js','/assets/hero-banner.webp','/assets/hero-previous.webp','/assets/sports-banner.webp','/assets/game-aviator.jpg','/assets/game-falling-pickaxe.jpg','/assets/game-tower-rush.jpg','/assets/game-avia-masters-2.jpg','/assets/game-subway-surfers.jpg','/assets/IMG_0966.webp','/subway-surfers.webp','/64536265-CF44-4427-815D-CF81D2346666.png','/E90F3C8E-5CD0-42DF-B859-7AFCAABC95B0.png','/4050E577-1462-49C1-AE1B-7F39E2A042AF.png','/7DC1EFC9-273A-4CBB-B5F5-6EA64064C98D.png','/6C8BC42B-9072-4DB2-926A-9C387455FD7A.png','/4A86C68E-92E4-408C-937D-2E3E3F9BE2D5.png']);
  if(req.method==='GET'&&!['/health','/welcome.png'].includes(url.pathname)&&!localAssetPaths.has(url.pathname)){
   const target=new URL(url.pathname+url.search,APP_URL.endsWith('/')?APP_URL:APP_URL+'/');
   res.writeHead(302,{'location':target.toString(),'cache-control':'no-store'});
@@ -60,6 +60,7 @@ const server=http.createServer(async(req,res)=>{
   ['/subway-surfers.webp',{file:'assets/IMG_0966.webp',type:'image/webp',cache:'no-cache'}],
   ['/game-hub-enhancements.css',{file:'game-hub-enhancements.css',type:'text/css; charset=utf-8',cache:'no-cache'}],
   ['/game-hub-enhancements.js',{file:'game-hub-enhancements.js',type:'application/javascript; charset=utf-8',cache:'no-cache'}],
+  ['/game-hub-admin-content.js',{file:'game-hub-admin-content.js',type:'application/javascript; charset=utf-8',cache:'no-cache'}],
   ['/64536265-CF44-4427-815D-CF81D2346666.png',{file:'64536265-CF44-4427-815D-CF81D2346666.png',type:'image/png',cache:'public, max-age=31536000, immutable'}],
   ['/E90F3C8E-5CD0-42DF-B859-7AFCAABC95B0.png',{file:'E90F3C8E-5CD0-42DF-B859-7AFCAABC95B0.png',type:'image/png',cache:'public, max-age=31536000, immutable'}]
  ]);
