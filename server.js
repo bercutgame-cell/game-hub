@@ -24,6 +24,17 @@ const server=http.createServer(async(req,res)=>{
    return res.end('Game artwork not found');
   }
  }
+ if(req.method==='GET'&&url.pathname==='/game-hub-approved-3d.webp'){
+  try{
+   const image=fs.readFileSync(path.join(ROOT,'game-hub-approved-3d.webp'));
+   res.writeHead(200,{'content-type':'image/webp','content-length':image.length,'cache-control':'public, max-age=31536000, immutable'});
+   return res.end(image);
+  }catch(e){
+   console.error('Game sprite error:',e.message);
+   res.writeHead(404,{'content-type':'text/plain'});
+   return res.end('Game sprite not found');
+  }
+ }
  if(req.method==='GET'&&url.pathname==='/health'){res.writeHead(200,{'content-type':'text/plain'});return res.end('GAME HUB OK')}
  if(url.pathname!=='/telegram-webhook'||req.method!=='POST'){res.writeHead(404);return res.end('Not found')}
  if(SECRET&&req.headers['x-telegram-bot-api-secret-token']!==SECRET){res.writeHead(403);return res.end('Forbidden')}
