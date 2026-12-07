@@ -229,3 +229,14 @@ body>main{position:relative!important;z-index:2!important}
  .game-card{transform:perspective(850px) rotateX(1.4deg)!important;box-shadow:0 17px 30px rgba(0,0,0,.58),0 0 0 1px rgba(160,205,255,.24),0 0 18px var(--glow),inset 0 1px rgba(255,255,255,.34)!important}
  .game-art img{animation-duration:9s!important}
 }
+
+/* Subway Surfers catalog card */
+.game-card.subway{background:linear-gradient(145deg,#102b47,#176a83 52%,#f0a52e);border-color:rgba(110,235,255,.35)}
+.art-subway{position:relative;overflow:hidden;background:linear-gradient(160deg,#19b9c9 0%,#146c9e 48%,#f4a52d 100%)}
+.subway-scene{position:absolute;inset:0;overflow:hidden;background:repeating-linear-gradient(90deg,transparent 0 34px,rgba(255,255,255,.08) 35px 37px),linear-gradient(180deg,transparent 42%,rgba(5,20,42,.35) 100%)}
+.subway-sun{position:absolute;right:13%;top:9%;font-size:48px;color:#ffe77a;text-shadow:0 0 24px #fff2a1}
+.subway-train{position:absolute;right:5%;bottom:8%;font-size:clamp(68px,17vw,120px);filter:drop-shadow(0 12px 12px rgba(0,0,0,.35));transform:rotate(-5deg)}
+.subway-runner{position:absolute;left:14%;bottom:12%;font-size:clamp(64px,16vw,112px);filter:drop-shadow(0 10px 10px rgba(0,0,0,.45));transform:scaleX(-1)}
+.subway-coin{position:absolute;color:#ffdf3d;font-size:26px;text-shadow:0 0 12px #fff29a}
+.coin-one{left:43%;top:28%}.coin-two{left:56%;top:40%}.coin-three{left:68%;top:22%}
+.subway-rail{position:absolute;left:0;right:0;bottom:0;height:7px;background:linear-gradient(90deg,#d9e8f4,#5b7189,#d9e8f4);box-shadow:0 -4px 15px rgba(255,255,255,.35)}
