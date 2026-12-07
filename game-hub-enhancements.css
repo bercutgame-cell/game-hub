@@ -109,3 +109,9 @@
 .hero .hero-dot{width:7px;height:7px;min-width:7px;opacity:.85}
 .hero .hero-dot.active{width:24px}
 @media(max-width:700px){.sports-banner-link{border-radius:15px}.sports-banner-image{aspect-ratio:2/1}.hero .hero-dots{bottom:8px;right:10px}}
+
+
+/* Optimized campaign banners are preloaded with the initial document */
+.hero{background-image:url("/assets/hero-banner.webp")!important;background-repeat:no-repeat!important;background-position:center!important;background-size:100% 100%!important;cursor:pointer}
+.hero .hero-dots{display:none!important}
+.sports-banner-image{width:100%;height:auto;aspect-ratio:2/1;object-fit:cover;display:block}
