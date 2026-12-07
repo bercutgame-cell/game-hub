@@ -36,6 +36,16 @@ async function main() {
   const assets = path.join(out, "assets");
   fs.mkdirSync(assets, { recursive: true });
 
+  // Fetch the latest artwork uploaded through the GAME HUB admin panel.
+  const subwayResponse = await fetch("https://raw.githubusercontent.com/bercutgame-cell/game-hub-content/main/uploads/1796671702924-6d2437df.webp", { cache: "no-store" });
+  if (!subwayResponse.ok) throw new Error("Unable to download uploaded Subway Surfers artwork: HTTP " + subwayResponse.status);
+  const subwayBytes = Buffer.from(await subwayResponse.arrayBuffer());
+  if (subwayBytes.length < 1000 || subwayBytes.toString("ascii", 0, 4) !== "RIFF" || subwayBytes.toString("ascii", 8, 12) !== "WEBP") {
+    throw new Error("Uploaded Subway Surfers artwork is not a valid WEBP image");
+  }
+  fs.writeFileSync(path.join(assets, "subway-upload.webp"), subwayBytes);
+  console.log("subway-upload.webp: " + subwayBytes.length + " bytes");
+
   for (const [sourceName, outputName] of gameImages) {
     const source = path.join(root, sourceName);
     if (!fs.existsSync(source)) throw new Error("Missing original artwork: " + sourceName);
