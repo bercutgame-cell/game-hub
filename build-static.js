@@ -50,7 +50,7 @@ async function main() {
 
   const heroSource = path.join(root, "1B5BFF0D-D966-44E5-8667-9BDDBD607FC3.png");
   const sportsSource = path.join(root, "E90F3C8E-5CD0-42DF-B859-7AFCAABC95B0.png");
-  for (const [source, outputName] of [[heroSource, "hero-banner.webp"], [sportsSource, "sports-banner.webp"]]) {
+  for (const [source, outputName] of [[heroSource, "hero-banner.webp"], [path.join(root, "64536265-CF44-4427-815D-CF81D2346666.png"), "hero-previous.webp"], [sportsSource, "sports-banner.webp"]]) {
     if (!fs.existsSync(source)) throw new Error("Missing banner artwork: " + path.basename(source));
     const output = path.join(assets, outputName);
     await sharp(source).rotate().resize({ width: 1800, withoutEnlargement: true }).webp({ quality: 90, effort: 5, smartSubsample: true }).toFile(output);
