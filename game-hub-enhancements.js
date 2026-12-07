@@ -60,9 +60,6 @@
   backdrop.addEventListener("click", event => { if (event.target === backdrop) closeModal(); });
   document.addEventListener("keydown", event => { if (event.key === "Escape" && backdrop.classList.contains("open")) closeModal(); });
 
-  const sportsLink = document.querySelector(".sports-banner-link");
-  if (sportsLink) sportsLink.href = trackedUrl("sports");
-
   // Two preloaded hero slides with a smooth crossfade every 2.5 seconds.
   const hero = document.querySelector(".hero");
   if (hero) {
