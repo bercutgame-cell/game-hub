@@ -35,6 +35,23 @@ const server=http.createServer(async(req,res)=>{
    return res.end('Game sprite not found');
   }
  }
+ const publicFiles=new Map([
+  ['/game-hub-enhancements.css',{file:'game-hub-enhancements.css',type:'text/css; charset=utf-8',cache:'no-cache'}],
+  ['/game-hub-enhancements.js',{file:'game-hub-enhancements.js',type:'application/javascript; charset=utf-8',cache:'no-cache'}],
+  ['/64536265-CF44-4427-815D-CF81D2346666.png',{file:'64536265-CF44-4427-815D-CF81D2346666.png',type:'image/png',cache:'public, max-age=3600'}]
+ ]);
+ const publicFile=publicFiles.get(url.pathname);
+ if(req.method==='GET'&&publicFile){
+  try{
+   const asset=fs.readFileSync(path.join(ROOT,publicFile.file));
+   res.writeHead(200,{'content-type':publicFile.type,'content-length':asset.length,'cache-control':publicFile.cache});
+   return res.end(asset);
+  }catch(e){
+   console.error('Static asset error:',url.pathname,e.message);
+   res.writeHead(404,{'content-type':'text/plain; charset=utf-8','cache-control':'no-store'});
+   return res.end('Asset not found');
+  }
+ }
  if(req.method==='GET'&&url.pathname==='/health'){res.writeHead(200,{'content-type':'text/plain'});return res.end('GAME HUB OK')}
  if(url.pathname!=='/telegram-webhook'||req.method!=='POST'){res.writeHead(404);return res.end('Not found')}
  if(SECRET&&req.headers['x-telegram-bot-api-secret-token']!==SECRET){res.writeHead(403);return res.end('Forbidden')}
